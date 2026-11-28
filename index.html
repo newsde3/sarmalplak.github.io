@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sarmal Plak - CD ve Albüm Mağazası</title>
+
+  <style>
+    :root {
+      --siyah: #141414; --mor: #2b1b3d; --altin: #f2b134; --krem: #f5efe6; --cizgi: #c9bfae;
+      --zemin: #f5efe6; --yazi: #141414; --baslik: #2b1b3d;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* Karanlık mod: telefon veya tarayıcı karanlıksa renkler değişir */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --zemin: #1b1722; --yazi: #f5efe6; --baslik: #f2b134; --cizgi: #4a3d5c; }
+    }
+    :root[data-theme="dark"] { --zemin: #1b1722; --yazi: #f5efe6; --baslik: #f2b134; --cizgi: #4a3d5c; }
+    nav ul { flex-wrap: wrap; }
+    /* ---------- RENKLER (plak siyahı, mor ve CD altını) ---------- */
+    /* Siyah: #141414 | Koyu mor: #2b1b3d | Altın: #f2b134 | Krem: #f5efe6 */
+
+    body {
+      margin: 0;                      /* sayfa kenar boşluğunu sıfırla */
+      font-family: Georgia, serif;    /* yazı tipi */
+      background-color: var(--zemin);     /* sayfa arka planı */
+      color: var(--yazi);                 /* yazı rengi */
+      line-height: 1.6;               /* satır aralığı */
+    }
+
+    /* Üst kısım */
+    header {
+      background-color: var(--siyah);
+      color: var(--krem);
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      margin: 0;
+      color: var(--altin);                 /* başlık altın rengi */
+      font-size: 42px;
+    }
+
+    /* Menü: <ul> listesini yan yana diziyoruz */
+    nav {
+      background-color: var(--mor);
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;               /* madde işaretlerini kaldır */
+      margin: 0;
+      padding: 0;
+    }
+    nav li {
+      display: inline-block;          /* maddeleri yan yana koy */
+    }
+    nav a {
+      display: block;
+      padding: 15px 25px;
+      color: var(--krem);
+      text-decoration: none;          /* link altçizgisini kaldır */
+    }
+    nav a:hover {
+      background-color: var(--altin);      /* üstüne gelince altın olsun */
+      color: var(--siyah);
+    }
+
+    /* Ana içerik */
+    main {
+      max-width: 800px;               /* içerik çok genişlemesin */
+      margin: 0 auto;                 /* ortala */
+      padding: 20px;
+    }
+    h2 {
+      color: var(--baslik);
+      border-bottom: 3px solid var(--altin);
+      padding-bottom: 5px;
+    }
+
+    /* Tablo */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background-color: var(--mor);
+      color: var(--altin);
+      padding: 10px;
+      text-align: left;
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--cizgi);
+    }
+
+    /* Form */
+    input, select {
+      padding: 8px;
+      margin: 5px 0 12px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: var(--mor);
+      color: var(--altin);
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: var(--siyah);
+    }
+
+    footer {
+      background-color: var(--siyah);
+      color: var(--krem);
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ÜST KISIM: site adı -->
+  <header>
+    <h1>💿 Sarmal Plak</h1>
+    <p>Albümler, CD'ler ve plaklar bir arada</p>
+  </header>
+
+  <!-- MENÜ: <ul> = sırasız liste (madde işaretli) -->
+  <nav>
+    <ul>
+      <li><a href="#coksatanlar">Çok Satanlar</a></li>
+      <li><a href="#katalog">Katalog</a></li>
+      <li><a href="#turler">Müzik Türleri</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- 1) <ol> = sıralı liste (1, 2, 3...) -->
+    <section id="coksatanlar">
+      <h2>Haftanın En Çok Satan 5 Albümü</h2>
+      <ol>
+        <li>Pink Floyd - The Dark Side of the Moon</li>
+        <li>Fleetwood Mac - Rumours</li>
+        <li>Michael Jackson - Thriller</li>
+        <li>Nirvana - Nevermind</li>
+        <li>Barış Manço - 2023</li>
+      </ol>
+    </section>
+
+    <!-- 2) <table> = tablo -->
+    <section id="katalog">
+      <h2>Albüm Kataloğu</h2>
+      <table>
+        <tr>
+          <th>Albüm</th>
+          <th>Sanatçı</th>
+          <th>Format</th>
+          <th>Fiyat</th>
+        </tr>
+        <tr>
+          <td>Abbey Road</td>
+          <td>The Beatles</td>
+          <td>CD</td>
+          <td>350 TL</td>
+        </tr>
+        <tr>
+          <td>Thriller</td>
+          <td>Michael Jackson</td>
+          <td>Plak</td>
+          <td>900 TL</td>
+        </tr>
+        <tr>
+          <td>Nevermind</td>
+          <td>Nirvana</td>
+          <td>CD</td>
+          <td>320 TL</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 3) İç içe liste: <ul> içinde <ul> -->
+    <section id="turler">
+      <h2>Müzik Türleri</h2>
+      <ul>
+        <li>Rock
+          <ul>
+            <li>Klasik Rock</li>
+            <li>Alternatif Rock</li>
+          </ul>
+        </li>
+        <li>Pop</li>
+        <li>Caz</li>
+        <li>Türk Sanat Müziği</li>
+      </ul>
+    </section>
+
+    <!-- 4) <form> = form (kullanıcıdan bilgi alır) -->
+    <section id="iletisim">
+      <h2>Sipariş / İletişim Formu</h2>
+      <form>
+        <label for="isim">Adınız:</label>
+        <input type="text" id="isim" placeholder="Adınızı yazın">
+
+        <label for="email">E-posta:</label>
+        <input type="email" id="email" placeholder="ornek@mail.com">
+
+        <label for="format">Format:</label>
+        <select id="format">
+          <option>CD</option>
+          <option>Plak</option>
+          <option>Kaset</option>
+        </select>
+
+        <button type="button">Gönder</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ALT KISIM -->
+  <footer>
+    <p>© 2026 Sarmal Plak | Tüm hakları saklıdır.</p>
+  </footer>
+
+</body>
+</html>
